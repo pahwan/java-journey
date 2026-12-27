@@ -35,11 +35,14 @@ public class LeapAtm {
                 if(balance > 0){
                     System.out.println("Withdraw Amount : ");
                     int withdrawable = Integer.parseInt(scanner.nextLine());
-                    if(withdrawable <= balance){
-                        System.out.println("Withdraw successful!!");
-                        balance  -= withdrawable;
+                    if (withdrawable <= 0) {
+                        System.out.println("Amount must be above 0");
+                    } else if (withdrawable > balance) {
+                        System.out.println("Insufficient balance");
+                    } else {
+                        balance -= withdrawable;
                         System.out.println("Remaining balance: " + balance);
-                    } else System.out.println("Insufficient amount !");
+                    }
                 }
             }
             default -> System.out.println("Wrong credentials !!");
