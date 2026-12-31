@@ -28,6 +28,7 @@ public class Methods {
         greet("Java");
         printLine();
         printAge("Pawan", 22);
+        printAge("Gordan", 21);
         printLine();
         printTable(12);
         printLine();
